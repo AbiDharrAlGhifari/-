@@ -463,12 +463,13 @@ main{
   border:1px solid rgba(230,191,101,.95);
   padding:7px 15px;
   min-width:118px;
+  max-width:150px;
   text-align:center;
   border-radius:12px;
   box-shadow:0 10px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.15);
   backdrop-filter:blur(9px) saturate(125%);
   -webkit-backdrop-filter:blur(9px) saturate(125%);
-  white-space:nowrap;
+  white-space:normal;
   letter-spacing:0;
 }
 
@@ -527,18 +528,28 @@ footer.site-foot{ text-align:center; padding:22px 20px 36px; color:var(--cream-f
 .golden-gift-hero{ position:relative; display:flex; flex-direction:column; align-items:center; padding:20px 10px 16px; overflow:hidden; border-radius:16px;
   background: radial-gradient(120% 160% at 50% 0%, rgba(212,175,72,0.22), transparent 62%), rgba(255,255,255,0.02);
   border:1px solid rgba(230,191,101,0.35); }
-.gg-glow{ position:absolute; top:6px; left:50%; transform:translateX(-50%); width:200px; height:130px;
-  background: radial-gradient(circle, rgba(255,214,110,0.38), transparent 70%); filter:blur(6px);
-  animation: ggPulse 3s ease-in-out infinite; pointer-events:none; }
-@keyframes ggPulse{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
 .gg-box{ position:relative; width:132px; z-index:2; }
-.gg-box img{ width:100%; display:block; transform-origin:50% 88%;
+.gg-box::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background: radial-gradient(circle at 50% 45%, rgba(255,232,168,0.95), rgba(255,205,110,0.65) 45%, rgba(255,190,80,0.35) 65%, transparent 78%);
+  -webkit-mask-image: var(--gift-mask); mask-image: var(--gift-mask);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  filter: blur(7px);
+  animation: ggBoxGlow 3s ease-in-out infinite; }
+@keyframes ggBoxGlow{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+.gg-box img{ position:relative; z-index:2; width:100%; display:block; transform-origin:50% 88%;
   filter: drop-shadow(0 10px 22px rgba(212,175,72,0.45));
   animation: ggFloat 3s ease-in-out infinite; }
 @keyframes ggFloat{ 0%,100%{ transform:translateY(0) rotate(-2.2deg); } 50%{ transform:translateY(-9px) rotate(2.2deg); } }
-.gg-box::after{ content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
-  background: linear-gradient(115deg, transparent 32%, rgba(255,255,240,0.6) 48%, transparent 64%);
-  background-size:260% 100%; animation: ggShine 2.6s linear infinite; }
+.gg-box::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:screen;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,240,0.95) 48%, transparent 66%);
+  background-size:260% 100%;
+  -webkit-mask-image: var(--gift-mask); mask-image: var(--gift-mask);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: ggShine 2.6s linear infinite; }
 @keyframes ggShine{ 0%{ background-position:135% 0; } 100%{ background-position:-125% 0; } }
 .gg-text{ position:relative; z-index:2; margin-top:11px; font-family:'ThmanyahSans'; font-weight:900; font-size:15px;
   color:var(--brass-soft); text-shadow:0 0 16px rgba(212,175,72,0.5); text-align:center; line-height:1.6; }
@@ -557,6 +568,42 @@ footer.site-foot{ text-align:center; padding:22px 20px 36px; color:var(--cream-f
 .badge.golden-mystery img{ width:96%; height:96%; object-fit:contain; transform-origin:50% 88%;
   filter: drop-shadow(0 4px 8px rgba(212,175,72,0.5)); animation: ggFloat 3s ease-in-out infinite; }
 .badge.golden-mystery .price-tag{ background:var(--brass); color:#1c1404; border-color:transparent; }
+
+/* ===== Course ended notices ===== */
+.course-ended-banner{
+  margin:14px auto 4px; max-width:420px; padding:10px 18px;
+  border:1px solid rgba(230,191,101,.55); border-radius:14px;
+  background:rgba(11,18,14,.55);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  font-family:'ThmanyahSans',Tahoma,Arial,sans-serif;
+  font-weight:900; font-size:14px; color:#fffdf7; text-align:center;
+  letter-spacing:.3px; line-height:1.6;
+  box-shadow:0 10px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.course-ended-watermark{
+  position:fixed; top:0; bottom:0; left:50%; width:170px; z-index:9999;
+  transform:translateX(-50%);
+  pointer-events:none; overflow:hidden;
+  background:rgba(9,13,10,.66);
+  border-inline:1px solid rgba(230,191,101,.45);
+  box-shadow:0 0 30px rgba(0,0,0,.3);
+  backdrop-filter:blur(1.5px); -webkit-backdrop-filter:blur(1.5px);
+}
+.course-ended-watermark .cew-track{
+  height:100%; display:flex; flex-direction:column; align-items:center;
+  justify-content:space-around; padding:24px 0;
+}
+.course-ended-watermark span{
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-family:'ThmanyahSans',Tahoma,Arial,sans-serif;
+  font-weight:900; font-size:34px; letter-spacing:9px;
+  color:#fffdf7; white-space:nowrap; opacity:.96;
+}
+@media (max-width:520px){
+  .course-ended-watermark{ width:78px; }
+  .course-ended-watermark span{ font-size:19px; letter-spacing:5px; }
+  .course-ended-banner{ margin:10px 12px 2px; font-size:12.5px; padding:9px 12px; }
+}
 
 </style>
     <script data-goatcounter="https://abidharralghifari.goatcounter.com/count"
@@ -581,10 +628,20 @@ footer.site-foot{ text-align:center; padding:22px 20px 36px; color:var(--cream-f
 
 <div class="bg-pattern"></div>
 
+<div class="course-ended-watermark" aria-hidden="true">
+  <div class="cew-track">
+    <span>انتهت الدورة</span>
+    <span>انتهت الدورة</span>
+    <span>انتهت الدورة</span>
+    <span>انتهت الدورة</span>
+  </div>
+</div>
+
 <div id="splash">
   <div class="splash-inner">
     <div class="splash-frame"><img src="" id="splashLogo" alt="مجمع أبي ذر الغفاري"></div>
     <div class="splash-eyebrow">الدورة القرآنية الصيفية 1448هـ</div>
+    <div class="course-ended-banner">تم انتهاء الدورة الصيفية 1448هـ</div>
     <h1 class="splash-title">ترتيب الطلاب الحاصلين على <span class="hl">الكوبون</span> (بناءً على الأداء القرآني)<br>طلاب المرحلة المتوسطة</h1>
     <p class="splash-sub">تابع رصيدك من الكوبونات ومدى قربك من جائزتك القادمة</p>
     <div class="splash-cta">
@@ -791,6 +848,24 @@ function parseRedemptionText(text){
   return {total:total, spent:spent, remaining:Math.max(0,total-spent)};
 }
 
+// يكتشف عبارتي "حظ أوفر" و"مسافر" بجانب رقم الطالب، بغض النظر عن اختلاف الهمزة/المسافات.
+function parseSpecialBadgeText(text){
+  var raw = normalizeDigits(text == null ? "" : String(text));
+  var compact = raw.replace(/[\u2000-\u200F\u202A-\u202E]/g," ")
+    .replace(/\s+/g," ").trim();
+  if(!compact) return null;
+  var nums = compact.match(/\d+(?:\.\d+)?/g) || [];
+  var total = nums.length ? Number(nums[0]) : null;
+
+  if(/حظ\s*(أ|ا)وفر/.test(compact)){
+    return {type:"luck", total: total};
+  }
+  if(/مسافر/.test(compact)){
+    return {type:"traveler", total: total};
+  }
+  return null;
+}
+
 function buildEntry(name, countCell){
   var cleanName = String(name).trim();
   if(!cleanName) return null;
@@ -806,8 +881,32 @@ function buildEntry(name, countCell){
   if(redemption){
     return {
       name: cleanName, count: redemption.total, redeemed: true,
-      remaining: redemption.remaining, spentAmount: redemption.spent
+      remaining: redemption.remaining, spentAmount: redemption.spent,
+      badgeText: "تم صرف الكوبون"
     };
+  }
+
+  var special = parseSpecialBadgeText(countText);
+  if(!special && countCell){
+    var scandidates = [countCell.f, countCell.v];
+    for(var si=0; si<scandidates.length && !special; si++){
+      if(scandidates[si] !== null && scandidates[si] !== undefined) special = parseSpecialBadgeText(scandidates[si]);
+    }
+  }
+  if(special){
+    var specialNum = special.total !== null ? special.total : (digitsIn(countText) || 0);
+    if(special.type === "luck"){
+      return {
+        name: cleanName, count: specialNum, redeemed: true,
+        remaining: 0, spentAmount: specialNum, badgeText: "حظ أوفر"
+      };
+    }
+    if(special.type === "traveler"){
+      return {
+        name: cleanName, count: specialNum, redeemed: true,
+        remaining: 0, spentAmount: specialNum, badgeText: "سيتم الصرف حين الوصول"
+      };
+    }
   }
 
   var num = digitsIn(countText);
@@ -1101,7 +1200,8 @@ function toDisplayItem(s, tag){
   return {
     name:s.name, count:s.count, tag:tag, redeemed:redeemed, sortCount:s.count,
     remaining: (s.remaining !== undefined ? s.remaining : null),
-    spentAmount: (s.spentAmount !== undefined ? s.spentAmount : null)
+    spentAmount: (s.spentAmount !== undefined ? s.spentAmount : null),
+    badgeText: (s.badgeText !== undefined ? s.badgeText : null)
   };
 }
 
@@ -1254,7 +1354,13 @@ function renderMysteryPanel(){
 }
 
 
-function goldenGiftHeroHtml(){
+function firstNameOf(fullName){
+  var trimmed = (fullName || "").trim();
+  if(!trimmed) return "";
+  return trimmed.split(/\s+/)[0];
+}
+
+function goldenGiftHeroHtml(studentName){
   var pieces = "";
   for(var i=0;i<16;i++){
     var x=(4+(i*61)%92)+"%";
@@ -1263,11 +1369,12 @@ function goldenGiftHeroHtml(){
     var w=5+((i*7)%5);
     pieces += '<i style="--x:'+x+';--d:'+d+';--t:'+t+';width:'+w+'px"></i>';
   }
+  var fname = firstNameOf(studentName);
+  var congratsLine = "مبارك لكم الوصول" + (fname ? " " + escapeHtml(fname) : "");
   return '<div class="golden-gift-hero">' +
-    '<div class="gg-glow"></div>' +
     '<div class="gg-confetti">'+pieces+'</div>' +
-    '<div class="gg-box"><img src="'+window.ASSETS.goldenGift+'" alt="الجائزة الكبرى"></div>' +
-    '<div class="gg-text">ما شاء الله، الأربعون كاملة!<br>الجائزة الكبرى لك 🏆</div>' +
+    '<div class="gg-box" style="--gift-mask:url(\'' + window.ASSETS.goldenGift + '\')"><img src="'+window.ASSETS.goldenGift+'" alt="الجائزة الكبرى"></div>' +
+    '<div class="gg-text">الجائزة الكبرى صارت من نصيبك 🏆<br>'+congratsLine+'</div>' +
   '</div>';
 }
 
@@ -1319,7 +1426,7 @@ function studentCardHtml(s, rank){
     : '<div class="coupon-count"><b>'+s.count+'</b><span>كوبون</span></div>';
 
   var redeemedOverlay = s.redeemed
-    ? '<div class="redeemed-overlay"><span class="redeemed-badge">تم صرف الكوبون</span></div>'
+    ? '<div class="redeemed-overlay"><span class="redeemed-badge">'+escapeHtml(s.badgeText || "تم صرف الكوبون")+'</span></div>'
     : "";
 
   return (
@@ -1335,7 +1442,7 @@ function studentCardHtml(s, rank){
       '<div class="tiers-row-wrap">' +
         '<div class="tiers-row">'+
           ((!s.redeemed && s.count === 40)
-            ? goldenGiftHeroHtml()
+            ? goldenGiftHeroHtml(s.name)
             : tiersRowHtml(s.count, !s.redeemed && s.count > 40))+
         '</div>' +
         redeemedOverlay +
