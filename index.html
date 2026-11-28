@@ -1360,8 +1360,8 @@ var CIRCLES = [
   {id:'abubakr', name:'حلقة أبو بكر الصديق', short:'أبو بكر الصديق', c:'#D4A017'},
   {id:'zaid', name:'حلقة زيد بن ثابت', short:'زيد بن ثابت', c:'#5E7C8A'}
 ];
-/* the period that opens for everyone: Tue 16 Jumada I → Thu 16 Jumada II 1448 (anyone may change it afterwards) */
-var PIN = {id:'p-1448-06', data:{from:'2026-10-27', to:'2026-11-26', createdAt:1795848300000}};
+/* the period that opens for everyone: Sun 14 Jumada I → Thu 16 Jumada II 1448 (anyone may change it afterwards) */
+var PIN = {id:'p-1448-05', data:{from:'2026-10-25', to:'2026-11-26', createdAt:1795848300000}};
 var Sheet = (function(){
   var started = false, periods = [], periodId = local.get('adgh_v4_period', null), circle = local.get('adgh_v4_circle', 'othman');
   var rows = {}, unsubRows = null, dirty = {}, timers = {}, els = {}, loadTimer = null, watching = null;
